@@ -1,0 +1,23 @@
+version: '3'
+
+services:
+
+  thehive:
+    image: strangebee/thehive:5
+    ports:
+      - "9000:9000"
+
+  cortex:
+    image: thehiveproject/cortex:latest
+    ports:
+      - "9001:9001"
+
+  wazuh:
+    image: wazuh/wazuh
+    ports:
+      - "1514:1514"
+
+  shuffle:
+    image: frikky/shuffle
+    ports:
+      - "3001:3001"
